@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portal Educa: atividades escolares, exercícios e quizzes gratuitos para todas as idades.">
+<title>Portal Educa | Aprender é para todos</title>
+
+<style>
+:root {
+  --azul:#3157d5;
+  --roxo:#7546c8;
+  --fundo:#f5f7ff;
+  --texto:#252b42;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--fundo);
+  color:var(--texto);
+}
+header{
+  background:linear-gradient(120deg,#3157d5,#7546c8);
+  color:white;
+  padding:18px 6%;
+}
+.topo{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{font-size:26px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:15px}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{
+  text-align:center;
+  padding:65px 15px;
+  background:linear-gradient(120deg,#e8edff,#f5eaff);
+}
+.hero h1{font-size:clamp(30px,5vw,46px)}
+.hero p{font-size:18px;line-height:1.6}
+.botao{
+  display:inline-block;
+  background:var(--azul);
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin:5px;
+}
+.botao:hover{background:#203fae}
+section{padding:40px 7%}
+h2{color:var(--azul)}
+.grade{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:15px;
+  box-shadow:0 4px 15px #26345b12;
+  margin-bottom:15px;
+}
+.card h3{margin-top:5px}
+.emoji{font-size:36px}
+select{
+  display:block;
+  width:100%;
+  max-width:500px;
+  padding:12px;
+  border:1px solid #ccd2e8;
+  border-radius:8px;
+  margin:10px 0 18px;
+  background:white;
+  font-size:16px;
+}
+#atividadeAberta,#quiz{
+  max-width:750px;
+  margin:20px auto;
+}
+.questao{
+  padding:15px 0;
+  border-bottom:1px solid #eee;
+}
+.questao label{
+  display:block;
+  margin:12px 0;
+  cursor:pointer;
+}
+.feedback{font-weight:bold;margin-top:15px}
+.faixa{
+  background:#fff1c9;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+}
+footer{
+  background:#20294b;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+footer a{color:#ffdb79;margin:8px}
+@media(max-width:600px){
+  .topo{flex-direction:column}
+  nav{justify-content:center}
+  section{padding:30px 5%}
+}
+@media print{
+  header,footer,.hero,.nao-imprimir{display:none!important}
+  body{background:white}
+  section{padding:5px}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="topo">
+<div class="logo">📚 Portal Educa</div>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#atividades">Atividades</a>
+<a href="#disciplinas">Disciplinas</a>
+<a href="#quiz-area">Quizzes</a>
+<a href="#contato">Contato</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<h1>Aprender é para todos! 🌟</h1>
+<p>Atividades, conhecimentos e desafios gratuitos<br>
+para crianças, jovens, adultos e educadores.</p>
+<a class="botao" href="#atividades">Explorar atividades</a>
+</section>
+
+<section id="atividades">
+<h2>📚 Central de Atividades</h2>
+<p>Escolha sua etapa de ensino, disciplina e dificuldade.</p>
+
+<div class="card">
+<label for="etapa"><strong>Etapa de ensino</strong></label>
+<select id="etapa">
+<option value="infantil">Educação Infantil</option>
+<option value="fundamental">Ensino Fundamental</option>
+<option value="medio">Ensino Médio</option>
+<option value="eja">EJA</option>
+</select>
+
+<label for="disciplina"><strong>Disciplina</strong></label>
+<select id="disciplina">
+<option value="portugues">Português</option>
+<option value="matematica">Matemática</option>
+<option value="conhecimentos">Conhecimentos gerais</option>
+</select>
+
+<label for="nivel"><strong>Dificuldade</strong></label>
+<select id="nivel">
+<option value="facil">Fácil</option>
+<option value="medio">Médio</option>
+<option value="dificil">Difícil</option>
+</select>
+
+<button class="botao" onclick="abrirAtividade()">Ver atividade</button>
+</div>
+
+<div id="atividadeAberta" class="card" style="display:none">
+<h3 id="tituloAtividade"></h3>
+<div id="perguntasAtividade"></div>
+<button class="botao" onclick="corrigirAtividade()">Conferir respostas</button>
+<button class="botao" onclick="window.print()">Imprimir / Salvar PDF</button>
+<p id="resultadoAtividade" class="feedback" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="disciplinas">
+<h2>🧠 Nossas disciplinas</h2>
+<div class="grade">
+<div class="card"><div class="emoji">📝</div><h3>Português</h3><p>Leitura, escrita, gramática e alfabetização.</p></div>
+<div class="card"><div class="emoji">🔢</div><h3>Matemática</h3><p>Números, operações e raciocínio lógico.</p></div>
+<div class="card"><div class="emoji">🌱</div><h3>Ciências</h3><p>Natureza, corpo humano e meio ambiente.</p></div>
+<div class="card"><div class="emoji">🌎</div><h3>Geografia</h3><p>Mapas, lugares e sociedade.</p></div>
+<div class="card"><div class="emoji">🏛️</div><h3>História</h3><p>Passado, cultura e sociedade.</p></div>
+<div class="card"><div class="emoji">🇬🇧</div><h3>Inglês</h3><p>Vocabulário e expressões.</p></div>
+</div>
+</section>
+
+<section id="quiz-area">
+<h2>🎯 Desafio do Conhecimento</h2>
+<p>Teste seus conhecimentos e descubra quantas questões consegue acertar.</p>
+<div id="quiz" class="card">
+<label for="categoria"><strong>Escolha o desafio:</strong></label>
+<select id="categoria" onchange="iniciarQuiz()">
+<option value="alfabetizacao">Alfabetização</option>
+<option value="matematica">Matemática</option>
+<option value="portugues">Português</option>
+<option value="conhecimentos">Conhecimentos gerais</option>
+<option value="ingles">Inglês</option>
+</select>
+<p id="pergunta"></p>
+<div id="opcoes"></div>
+<p id="resultadoQuiz" class="feedback" aria-live="polite"></p>
+<button class="botao" id="proximo" onclick="proximaPergunta()" style="display:none">Próxima pergunta</button>
+<button class="botao" id="reiniciar" onclick="iniciarQuiz()" style="display:none">Jogar novamente</button>
+</div>
+</section>
+
+<section>
+<div class="faixa">
+<h2>💡 Conhecimento gratuito e acessível</h2>
+<p>Nosso objetivo é tornar a aprendizagem mais simples, divertida e disponível para todos.</p>
+</div>
+</section>
+
+<section id="contato">
+<h2>📩 Contato</h2>
+<p>Tem uma sugestão de conteúdo? Entre em contato:</p>
+<p><strong>O endereço de contato será divulgado aqui em breve.</strong></p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Portal Educa</p>
+<p>Educação e conhecimento para todos.</p>
+<a href="#inicio">Voltar ao início</a>
+</footer>
+
+<script>
+const banco = {
+infantil:{
+portugues:{
+facil:[["Qual é a primeira letra do alfabeto?",["A","B","C"],0],
+["Qual palavra começa com M?",["Bola","Macaco","Casa"],1]],
+medio:[["Quantas vogais existem?",["3","5","7"],1],
+["Qual palavra tem duas sílabas?",["Casa","Sol","Mar"],0]],
+dificil:[["Qual palavra tem três sílabas?",["Sol","Boneca","Flor"],1],
+["Qual é a última letra de CASA?",["A","S","C"],0]]
+},
+matematica:{
+facil:[["Quanto é 1 + 1?",["1","2","3"],1],
+["Quanto é 3 + 2?",["4","5","6"],1]],
+medio:[["Quanto é 5 + 7?",["11","12","13"],1],
+["Quanto é 10 - 4?",["5","6","7"],1]],
+dificil:[["Quanto é 6 x 3?",["16","18","20"],1],
+["Quanto é 20 - 8?",["10","12","14"],1]]
+},
+conhecimentos:{
+facil:[["Qual destes é um animal?",["Mesa","Gato","Lápis"],1],
+["Onde vivem os peixes?",["Água","Árvores","Casas"],0]],
+medio:[["Quantos dias tem uma semana?",["5","6","7"],2],
+["Qual é a cor da grama?",["Azul","Verde","Rosa"],1]],
+dificil:[["Qual órgão usamos para pensar?",["Coração","Cérebro","Pulmão"],1],
+["Qual astro ilumina a Terra durante o dia?",["Lua","Sol","Marte"],1]]
+}},
+fundamental:{
+portugues:{
+facil:[["Qual é o plural de flor?",["Flors","Flores","Flore"],1],
+["Qual palavra é substantivo?",["Casa","Correr","Bonito"],0]],
+medio:[["Qual é o contrário de generoso?",["Bondoso","Egoísta","Gentil"],1],
+["Qual é o plural de cidadão?",["Cidadãos","Cidadões","Cidadães"],0]],
+dificil:[["Qual é o sujeito em 'Maria estudou'?",["Maria","Estudou","Ontem"],0],
+["Qual é um adjetivo?",["Beleza","Bonito","Correr"],1]]
+},
+matematica:{
+facil:[["Quanto é 8 + 7?",["14","15","16"],1],
+["Quanto é 20 - 5?",["10","15","20"],1]],
+medio:[["Quanto é 12 x 3?",["36","32","30"],0],
+["Quanto é 100 dividido por 4?",["20","25","40"],1]],
+dificil:[["Quanto é 15% de 200?",["20","30","40"],1],
+["Qual é o resultado de 9²?",["18","72","81"],2]]
+},
+conhecimentos:{
+facil:[["Qual é a capital do Brasil?",["Brasília","Salvador","Recife"],0],
+["Quantos meses tem um ano?",["10","11","12"],2]],
+medio:[["Qual planeta é conhecido como planeta vermelho?",["Marte","Vênus","Saturno"],0],
+["Qual é o maior oceano?",["Atlântico","Pacífico","Índico"],1]],
+dificil:[["Qual é a camada mais externa da Terra?",["Núcleo","Crosta","Manto"],1],
+["Qual é o maior bioma brasileiro?",["Caatinga","Amazônia","Pampa"],1]]
+}},
+medio:{
+portugues:{
+facil:[["Quem escreveu Dom Casmurro?",["Machado de Assis","José de Alencar","Drummond"],0],
+["Qual é o plural de papel?",["Papéis","Papeis","Papezes"],0]],
+medio:[["Qual movimento é associado a Machado de Assis?",["Romantismo","Realismo","Barroco"],1],
+["O que é uma metáfora?",["Figura de linguagem","Verbo","Substantivo"],0]],
+dificil:[["Qual é a função de um advérbio?",["Indicar circunstância","Nomear seres","Substituir nomes"],0],
+["Qual é uma oração subordinada?",["Depende de outra oração","Não possui verbo","É sempre uma pergunta"],0]]
+},
+matematica:{
+facil:[["Quanto é 2³?",["6","8","9"],1],
+["Qual é a raiz de 144?",["10","12","14"],1]],
+medio:[["Se x + 5 = 12, quanto vale x?",["5","7","8"],1],
+["Quanto é 25% de 200?",["25","50","75"],1]],
+dificil:[["Qual é a derivada de x²?",["x","2x","x³"],1],
+["Quanto é log₁₀ 100?",["1","2","10"],1]]
+},
+conhecimentos:{
+facil:[["Qual é a capital do Brasil?",["Brasília","Rio","Fortaleza"],0],
+["Qual é o maior planeta?",["Terra","Júpiter","Marte"],1]],
+medio:[["Em que ano foi proclamada a República no Brasil?",["1822","1889","1930"],1],
+["Qual é a fórmula da água?",["CO2","H2O","O2"],1]],
+dificil:[["Qual cientista formulou a teoria da relatividade?",["Newton","Einstein","Darwin"],1],
+["Qual é a unidade de medida da corrente elétrica?",["Volt","Ampere","Watt"],1]]
+}},
+eja:{
+portugues:{
+facil:[["Complete: CA + SA =",["Casa","Cama","Capa"],0],
+["Qual é o plural de livro?",["Livros","Livroes","Livras"],0]],
+medio:[["Qual frase está correta?",["A gente vamos","A gente vai","A gente iremos"],1],
+["Qual palavra indica uma ação?",["Cadeira","Correr","Janela"],1]],
+dificil:[["Qual é o sujeito em 'Os trabalhadores chegaram'?",["Os trabalhadores","Chegaram","Ontem"],0],
+["Qual palavra está escrita corretamente?",["Excessão","Exceção","Esceção"],1]]
+},
+matematica:{
+facil:[["Quanto é 10 + 5?",["10","15","20"],1],
+["Quanto é 20 - 8?",["10","12","14"],1]],
+medio:[["Uma compra custa R$30 e você paga R$50. Qual o troco?",["R$10","R$20","R$30"],1],
+["Quanto é 5 x 8?",["35","40","45"],1]],
+dificil:[["R$120 divididos entre 4 pessoas. Quanto cada uma paga?",["R$20","R$30","R$40"],1],
+["Um produto de R$80 recebeu desconto de 25%. Qual o preço final?",["R$55","R$60","R$65"],1]]
+},
+conhecimentos:{
+facil:[["Quantos meses tem um ano?",["10","11","12"],2],
+["Qual é a capital do Ceará?",["Fortaleza","Recife","Natal"],0]],
+medio:[["Quantos minutos tem uma hora?",["30","60","100"],1],
+["Qual documento registra o nascimento?",["Certidão de nascimento","Carteira de trabalho","Título de eleitor"],0]],
+dificil:[["Qual é o resultado de 15% de 300?",["30","45","60"],1],
+["Qual é a principal função dos impostos?",["Financiar serviços públicos","Aumentar salários privados","Substituir o comércio"],0]]
+}}
+};
+
+let atividadeAtual=[];
+function abrirAtividade(){
+const e=document.getElementById("etapa").value;
+const d=document.getElementById("disciplina").value;
+const n=document.getElementById("nivel").value;
+atividadeAtual=banco[e][d][n];
+document.getElementById("tituloAtividade").textContent=
+"Atividade: "+document.getElementById("etapa").selectedOptions[0].text+
+" | "+document.getElementById("disciplina").selectedOptions[0].text+
+" | "+document.getElementById("nivel").selectedOptions[0].text;
+document.getElementById("resultadoAtividade").textContent="";
+const area=document.getElementById("perguntasAtividade");
+area.innerHTML="";
+atividadeAtual.forEach((q,i)=>{
+const bloco=document.createElement("div");
+bloco.className="questao";
+const titulo=document.createElement("p");
+const forte=document.createElement("strong");
+forte.textContent=(i+1)+". "+q[0];
+titulo.appendChild(forte);
+bloco.appendChild(titulo);
+q[1].forEach((op,j)=>{
+const label=document.createElement("label");
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="resp"+i;
+radio.value=j;
+label.appendChild(radio);
+label.appendChild(document.createTextNode(" "+op));
+bloco.appendChild(label);
+});
+area.appendChild(bloco);
+});
+document.getElementById("atividadeAberta").style.display="block";
+document.getElementById("atividadeAberta").scrollIntoView({behavior:"smooth"});
+}
+function corrigirAtividade(){
+let acertos=0,respondidas=0;
+atividadeAtual.forEach((q,i)=>{
+const r=document.querySelector('input[name="resp'+i+'"]:checked');
+if(r){respondidas++;if(Number(r.value)===q[2])acertos++;}
+});
+if(respondidas<atividadeAtual.length){
+document.getElementById("resultadoAtividade").textContent="Responda todas as questões antes de conferir.";
+return;
+}
+document.getElementById("resultadoAtividade").textContent=
+"Você acertou "+acertos+" de "+atividadeAtual.length+" questões! "+
+(acertos===atividadeAtual.length?"Parabéns! Excelente resultado!":"Continue praticando!");
+}
+
+const quizzes={
+alfabetizacao:[
+["Qual é a primeira letra do alfabeto?",["A","B","C"],0],
+["Qual palavra começa com M?",["Bola","Macaco","Casa"],1],
+["Quantas letras tem SOL?",["2","3","4"],1]],
+matematica:[
+["Quanto é 5 + 3?",["7","8","9"],1],
+["Quanto é 10 - 4?",["5","6","7"],1],
+["Quanto é 6 x 2?",["10","12","14"],1]],
+portugues:[
+["Qual é o plural de flor?",["Flors","Flores","Flore"],1],
+["Qual é o contrário de feliz?",["Triste","Alegre","Contente"],0],
+["Qual palavra é substantivo?",["Casa","Correr","Bonito"],0]],
+conhecimentos:[
+["Qual é a capital do Brasil?",["São Paulo","Brasília","Rio"],1],
+["Qual planeta é conhecido como vermelho?",["Marte","Vênus","Saturno"],0],
+["Quantos dias tem uma semana?",["5","6","7"],2]],
+ingles:[
+["O que significa book?",["Caneta","Livro","Mesa"],1],
+["Como se diz bom dia?",["Good morning","Good night","Goodbye"],0],
+["O que significa water?",["Fogo","Água","Terra"],1]]
+};
+
+let listaQuiz=[],indiceQuiz=0,pontosQuiz=0,respondeuQuiz=false;
+function iniciarQuiz(){
+listaQuiz=quizzes[document.getElementById("categoria").value];
+indiceQuiz=0;pontosQuiz=0;
+document.getElementById("reiniciar").style.display="none";
+mostrarPergunta();
+}
+function mostrarPergunta(){
+respondeuQuiz=false;
+document.getElementById("resultadoQuiz").textContent="";
+document.getElementById("proximo").style.display="none";
+const q=listaQuiz[indiceQuiz];
+document.getElementById("pergunta").textContent=
+"Pergunta "+(indiceQuiz+1)+" de "+listaQuiz.length+": "+q[0];
+const area=document.getElementById("opcoes");
+area.innerHTML="";
+q[1].forEach((op,i)=>{
+const b=document.createElement("button");
+b.className="botao";
+b.style.display="block";
+b.style.width="100%";
+b.textContent=op;
+b.onclick=()=>responderQuiz(i);
+area.appendChild(b);
+});
+}
+function responderQuiz(escolha){
+if(respondeuQuiz)return;
+respondeuQuiz=true;
+const q=listaQuiz[indiceQuiz];
+if(escolha===q[2]){
+pontosQuiz++;
+document.getElementById("resultadoQuiz").textContent="✅ Resposta correta!";
+}else{
+document.getElementById("resultadoQuiz").textContent="❌ Resposta correta: "+q[1][q[2]];
+}
+document.querySelectorAll("#opcoes button").forEach(b=>b.disabled=true);
+document.getElementById("proximo").style.display="inline-block";
+}
+function proximaPergunta(){
+indiceQuiz++;
+if(indiceQuiz<listaQuiz.length){mostrarPergunta();return;}
+document.getElementById("pergunta").textContent="🏆 Desafio concluído!";
+document.getElementById("opcoes").innerHTML="";
+document.getElementById("resultadoQuiz").textContent=
+"Você acertou "+pontosQuiz+" de "+listaQuiz.length+" perguntas!";
+document.getElementById("proximo").style.display="none";
+document.getElementById("reiniciar").style.display="inline-block";
+}
+iniciarQuiz();
+</script>
+
+</body>
+  </html>
+  
